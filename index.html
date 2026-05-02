@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TEDxTwente – Coming Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: #000;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated gradient background */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(230,43,30,0.15), transparent 40%),
+                  radial-gradient(circle at 70% 70%, rgba(230,43,30,0.1), transparent 50%);
+      animation: moveBg 12s infinite alternate ease-in-out;
+      z-index: 0;
+    }
+
+    @keyframes moveBg {
+      0% { transform: translate(0,0); }
+      100% { transform: translate(-10%, -10%); }
+    }
+
+    /* Grain overlay */
+    .grain {
+      pointer-events: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+      opacity: 0.08;
+      z-index: 1;
+    }
+
+    /* Mouse glow */
+    .cursor-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(230,43,30,0.25), transparent 60%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      padding: 50px 40px;
+      max-width: 600px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .logo {
+      font-size: 3rem;
+      font-weight: bold;
+      letter-spacing: -1px;
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    .logo span {
+      color: #e62b1e;
+    }
+
+    /* Shimmer effect */
+    .logo::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 20px 0 10px;
+      opacity: 0;
+      animation: slideUp 1.2s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    .subtitle {
+      color: #bbb;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards;
+      animation-delay: 0.6s;
+    }
+
+    .info {
+      color: #999;
+      line-height: 1.7;
+      font-size: 0.95rem;
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards;
+      animation-delay: 0.9s;
+    }
+
+    .info a {
+      color: #e62b1e;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .info a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: #e62b1e;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    .info a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.75rem;
+      color: #666;
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grain"></div>
+  <div class="cursor-glow" id="glow"></div>
+
+  <div class="container">
+    <div class="logo">TEDx<span>Twente</span></div>
+
+    <h1>Coming Soon</h1>
+
+    <div class="subtitle">
+      A stage for ideas worth spreading
+    </div>
+
+    <div class="info">
+      Are you the new committee organizing the next TEDxTwente event?<br><br>
+      Reach out via your student email to<br>
+      <a href="mailto:andrey@antonowycz.com">andrey@antonowycz.com</a><br><br>
+      and I’ll help you get started.
+    </div>
+
+    <footer>
+      Independently organized TEDx event
+    </footer>
+  </div>
+
+  <script>
+    const glow = document.getElementById("glow");
+
+    document.addEventListener("mousemove", (e) => {
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    });
+  </script>
+
+</body>
+</html>
